@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanilla Bowling</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Bowling Scoreboard</h1>
+
+    <section class="setup" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Game setup</h2>
+
+      <label class="player-count">
+        Players (2–6)
+        <input id="player-count" type="number" min="2" max="6" value="2" required />
+      </label>
+
+      <div id="player-names" class="player-names" aria-live="polite"></div>
+
+      <button id="start-game" type="button">Start game</button>
+      <p id="setup-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="scoreboard" class="scoreboard" aria-labelledby="scoreboard-heading" hidden>
+      <h2 id="scoreboard-heading">Scoreboard</h2>
+      <button id="open-explainer" type="button">How this works</button>
+      <p id="turn-order" class="turn-order"></p>
+
+      <section id="turn-controls" class="turn-controls" aria-labelledby="turn-heading" hidden>
+        <h3 id="turn-heading">Current turn</h3>
+        <p id="current-player" class="current-player"></p>
+        <p id="current-session" class="current-session"></p>
+        <p id="turn-kind" class="turn-kind" role="status" aria-live="polite"></p>
+        <p id="last-outcome" class="last-outcome" role="status" aria-live="polite"></p>
+
+        <div class="pins-input" id="pins-knocked" aria-label="Pins knocked down (0–9; STRIKE separate)">
+          <span class="pins-label">Pins knocked down:</span>
+          <div id="pin-buttons" class="pin-buttons" role="group" aria-label="Choose 0–9 pins">
+            <button type="button" data-pins="0" aria-pressed="true">0</button>
+            <button type="button" data-pins="1" aria-pressed="false">1</button>
+            <button type="button" data-pins="2" aria-pressed="false">2</button>
+            <button type="button" data-pins="3" aria-pressed="false">3</button>
+            <button type="button" data-pins="4" aria-pressed="false">4</button>
+            <button type="button" data-pins="5" aria-pressed="false">5</button>
+            <button type="button" data-pins="6" aria-pressed="false">6</button>
+            <button type="button" data-pins="7" aria-pressed="false">7</button>
+            <button type="button" data-pins="8" aria-pressed="false">8</button>
+            <button type="button" data-pins="9" aria-pressed="false">9</button>
+          </div>
+          <p id="selected-pins" class="selected-pins">Selected pins: <span id="selected-pins-value">0</span></p>
+        </div>
+
+        <button id="strike-shortcut" type="button">STRIKE (X)</button>
+        <button id="submit-roll" type="button">Submit</button>
+        <p id="shortcut-hint" class="shortcut-hint">
+          Shortcuts: <kbd>X</kbd>/<kbd>S</kbd> strike, <kbd>Enter</kbd> submit. No score = <kbd>0</kbd> + submit.
+        </p>
+        <p id="turn-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside id="tenth-frame-help" class="tenth-frame-help" aria-label="Final turn rules">
+        <h3>F10 final-turn graphic</h3>
+        <div class="tenth-diagram" aria-hidden="true">
+          <div class="tenth-case"><strong>Open</strong><span class="roll-box">a</span><span class="roll-box">b</span><span class="roll-box empty">—</span><small>2 rolls</small></div>
+          <div class="tenth-case"><strong>Spare</strong><span class="roll-box">a</span><span class="roll-box spare">/</span><span class="roll-box bonus">bonus</span><small>+1</small></div>
+          <div class="tenth-case"><strong>Strike</strong><span class="roll-box strike">X</span><span class="roll-box bonus">bonus</span><span class="roll-box bonus">bonus</span><small>+2</small></div>
+        </div>
+        <p>10th frame: at least 2 rolls; strike→+2 bonus; spare→+1 bonus; open→no extra; score=sum of frame; pins reset on strike/spare; max 30; perfect game 300.</p>
+      </aside>
+
+      <div id="scoreboard-table" class="scoreboard-table"></div>
+    </section>
+  </main>
+
+  <dialog id="explainer" class="explainer" aria-labelledby="explainer-heading">
+    <h2 id="explainer-heading">How to use this UI</h2>
+
+    <section>
+      <h3>How to use</h3>
+      <ol>
+        <li>Enter 2–6 player names; order is randomized.</li>
+        <li>Start game; scoreboard renders standard 10-frame bowling.</li>
+        <li>Current player enters pins knocked down (0–10), or <strong>No score</strong>.</li>
+        <li><strong>Strike</strong> skips the second roll in frames 1–9; 10th frame has bonus rolls.</li>
+        <li>Submit roll; turn advances by randomized order; scoreboard updates.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h3>What this lacks</h3>
+      <ul>
+        <li>No backend in this slice; contract is defined in <code>docs/INSTRUCTIONS.md</code>.</li>
+        <li><strong>demo</strong> sends nothing to API; <strong>live</strong> uses <code>submitTurn</code>/<code>fetchLiveScoreboard</code> placeholders — wiring is the student task.</li>
+        <li>No persistence; refresh loses game.</li>
+        <li>No backend scoring verification implemented yet (scoring logic in this file is for demo).</li>
+      </ul>
+    </section>
+
+    <form method="dialog">
+      <button type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

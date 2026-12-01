@@ -1,0 +1,362 @@
+/* Vanilla Bowling page — no framework. Slice: styles only. */
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --border: #d0d5dd;
+  --text: #1a1a1a;
+  --muted: #5a6270;
+  --accent: #1f6feb;
+  --error: #b00020;
+  --frame-bg: #fafbfc;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1 { margin-top: 0; }
+h2 { margin: 0.25rem 0 1rem; font-size: 1.15rem; }
+
+.setup {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mode {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.mode legend { padding: 0 0.35rem; }
+
+.mode label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 1rem;
+}
+
+.player-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input[type="number"] {
+  width: 5rem;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.player-names {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.player-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player-name input[type="text"] { flex: 1; }
+
+button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(0.95); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.status {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.status.error { color: var(--error); }
+
+.scoreboard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.turn-order {
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.scoreboard-table { overflow-x: auto; }
+
+table.bowling {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 760px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.bowling th,
+table.bowling td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.4rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+table.bowling thead th {
+  background: #eef1f5;
+}
+
+table.bowling tbody th[scope="row"] {
+  text-align: left;
+  background: var(--frame-bg);
+}
+
+table.bowling td.frame {
+  background: var(--frame-bg);
+  min-width: 2.4rem;
+  color: var(--text);
+}
+
+table.bowling td.turn {
+  color: var(--muted);
+}
+
+table.bowling td.total {
+  font-weight: 700;
+  background: #eef1f5;
+}
+
+/* graphical scoreboard + final-turn diagram */
+.scoreboard-table { overflow-x: auto; }
+
+table.bowling td.frame {
+  min-width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--frame-bg);
+}
+
+table.bowling thead th,
+table.bowling td.total {
+  background: #eef1f5;
+}
+
+.tenth-frame-help {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  background: var(--frame-bg);
+}
+
+.tenth-frame-help h3 { margin-top: 0; }
+.tenth-frame-help p { color: var(--muted); margin-bottom: 0; }
+
+.tenth-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.tenth-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.tenth-case strong { margin-right: 0.25rem; }
+.tenth-case small { color: var(--muted); margin-left: 0.25rem; }
+
+.roll-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--frame-bg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.roll-box.empty { color: var(--muted); font-weight: 400; }
+.roll-box.bonus { background: #eef1f5; color: var(--muted); font-size: 0.8rem; }
+.roll-box.strike { background: var(--accent); color: #fff; }
+.roll-box.spare { background: #d8f3dc; color: #14532d; }
+
+/* narrow screens */
+@media (max-width: 640px) {
+  .app { padding: 1rem; }
+  table.bowling { min-width: 680px; }
+}
+
+/* ---------- turn-based scoring + explainer (no framework) ---------- */
+
+.turn-controls {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  background: var(--frame-bg);
+}
+
+.turn-controls h3 { margin-top: 0; }
+
+.current-player { font-weight: 700; }
+.current-session { color: var(--muted); }
+.turn-kind { margin: 0.4rem 0; font-weight: 600; }
+.last-outcome { margin: 0.5rem 0; font-weight: 600; }
+.shortcut-hint { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0; }
+kbd {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+  background: var(--frame-bg);
+  font: inherit;
+  font-size: 0.85em;
+}
+#strike-shortcut { margin-right: 0.5rem; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pins-input {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0.75rem 0.5rem 0;
+}
+
+.pins-label { color: var(--muted); }
+
+.pin-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pin-buttons button {
+  min-width: 2.25rem;
+  padding: 0.45rem 0.55rem;
+}
+
+.pin-buttons button[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.selected-pins { color: var(--muted); margin: 0; flex-basis: 100%; }
+
+#submit-roll,
+#no-score,
+#open-explainer { margin-right: 0.5rem; }
+
+/* native <dialog> explainer */
+dialog.explainer {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  max-width: min(640px, 92vw);
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog.explainer::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog.explainer h2 { margin-top: 0; }
+dialog.explainer section { margin-bottom: 1rem; }
+dialog.explainer form { margin-top: 0.5rem; text-align: right; }
+
+/* replayable animations; classes added/restarted by app.js */
+@keyframes anim-pop {
+  0% { transform: scale(0.96); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes anim-strike {
+  0% { transform: scale(0.9) rotate(-1deg); }
+  50% { transform: scale(1.12) rotate(1deg); }
+  100% { transform: scale(1); rotate: 0; }
+}
+
+@keyframes anim-spare {
+  0% { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes anim-no-score {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes anim-shuffle {
+  0% { transform: translateX(-4px); opacity: 0.6; }
+  50% { transform: translateX(4px); }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.anim-pop { animation: anim-pop 320ms ease-out; }
+.anim-strike { animation: anim-strike 420ms ease-out; }
+.anim-spare { animation: anim-spare 320ms ease-out; }
+.anim-no-score { animation: anim-no-score 320ms ease-out; }
+.anim-shuffle { animation: anim-shuffle 420ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop,
+  .anim-strike,
+  .anim-spare,
+  .anim-no-score,
+  .anim-shuffle { animation: none !important; }
+}
