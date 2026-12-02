@@ -244,7 +244,7 @@ function renderScoreboard(players, order, mode) {
       const cells = frames
         .map((fr, idx) => `<td class="frame">${escapeHtml(frameRollLabels(fr, idx + 1))}</td>`)
         .join("");
-      const total = calculateTotalScore(p.rolls);
+      const total = mode === "live" ? (game.serverTotals?.[p.playerId] ?? 0) : calculateTotalScore(p.rolls);
 
       return `<tr>
         <th scope="row">${escapeHtml(p.name)}</th>
@@ -359,7 +359,8 @@ function remainingPinsThisFrame(info) {
 
 function buildTurnEvent(player, infoBefore, knockedPins, infoAfter, justCompletedFrame = infoAfter.isFrameComplete) {
   const isStrike = infoBefore.rollNumber === 1 && knockedPins === 10;
-  const frameRolls = infoAfter.frameRolls;
+  // rolls of the frame that was just thrown (infoAfter already points at the NEXT frame once a frame completes)
+  const frameRolls = [...infoBefore.frameRolls, knockedPins];
   const isSpare = !isStrike && frameRolls.length >= 2 && frameRolls[0] !== 10 && frameRolls[0] + frameRolls[1] === 10;
   const isBonus = infoBefore.frameNumber === TOTAL_FRAMES && infoBefore.rollNumber >= 3;
 
@@ -376,10 +377,11 @@ function buildTurnEvent(player, infoBefore, knockedPins, infoAfter, justComplete
   // All extra UI metadata below is dropped so the request matches the contract.
   return {
     gameId: game?.gameId ?? null,
-    sessionId: game?.sessionId ?? null,
+    sessionId: null, // contract: send exactly ONE of gameId / sessionId
     playerId: player.playerId,
     turnId: `F${infoBefore.frameNumber}`,
     scoreText: frameRollLabels(frameRolls, infoBefore.frameNumber),
+    outcome, // UI only: submitRoll strips it before the request is sent
   };
 }
 
@@ -393,7 +395,10 @@ async function submitTurn(turnData) {
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(turnData), // RecordTurnRequest per docs/INSTRUCTIONS.md §2
     });
-    if (!response.ok) return { ok: false, status: response.status, data: turnData };
+    if (!response.ok) {
+      const problem = await response.json().catch(() => null);
+      return { ok: false, status: response.status, error: problem?.detail ?? `HTTP ${response.status}`, data: turnData };
+    }
     const data = await response.json().catch(() => null);
     return { ok: true, data, event: turnData };
   } catch (err) {
@@ -401,8 +406,39 @@ async function submitTurn(turnData) {
   }
 }
 
+let isSubmitting = false; // blocks double submits while a request is in flight
+
+function setBusy(busy) {
+  isSubmitting = busy;
+  submitRollButton.disabled = busy;
+  strikeShortcutButton.disabled = busy;
+}
+
+// Totals always come from the API in live mode (never calculated from the client's rolls).
+async function refreshLiveTotals() {
+  try {
+    const board = await fetchLiveScoreboard(game.gameId);
+    game.serverTotals = Object.fromEntries(board.players.map((p) => [p.playerId, p.totalScore]));
+  } catch (err) {
+    turnStatusEl.textContent = `Could not load scoreboard: ${err.message}`;
+  }
+}
+
+async function finishLiveGame() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/game/finish`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ gameId: game.gameId }),
+    });
+    turnStatusEl.textContent = response.ok ? "Game finished and saved (Completed)." : `Finish failed: ${response.status}`;
+  } catch (err) {
+    turnStatusEl.textContent = `Finish failed: ${err.message}`;
+  }
+}
+
 async function submitRoll(knockedPins, viaStrike = false) {
-  if (!game) return;
+  if (!game || isSubmitting) return;
   const pins = Number(knockedPins);
   const player = currentPlayer();
   if (!player) return;
@@ -428,21 +464,34 @@ async function submitRoll(knockedPins, viaStrike = false) {
     return;
   }
 
-  // local update; backend duplicate/out-of-order checks are NOT implemented here
   player.rolls.push(pins);
   const infoAfter = sessionInfo(player);
   // detect completion of the frame just rolled in THIS submission
   const justCompletedFrame =
     infoAfter.frameNumber > infoBefore.frameNumber ||
     (infoBefore.frameNumber === TOTAL_FRAMES && infoAfter.isFrameComplete && !infoBefore.isFrameComplete);
-  const event = buildTurnEvent(player, infoBefore, pins, infoAfter, justCompletedFrame);
-  animateOutcome(event.outcome);
-  turnStatusEl.textContent = `Submitted ${event.outcome}.`;
+  const { outcome, ...turnData } = buildTurnEvent(player, infoBefore, pins, infoAfter, justCompletedFrame);
+  animateOutcome(outcome);
+  turnStatusEl.textContent = `Submitted ${outcome}.`;
 
-  await submitTurn(event);
+  // Live: POST once per completed frame (turnId), never per roll.
+  if (justCompletedFrame && game.mode === "live") {
+    setBusy(true);
+    const result = await submitTurn(turnData);
+    setBusy(false);
+    if (!result.ok) {
+      player.rolls.pop(); // the server said no: undo the roll, do NOT advance the turn
+      turnStatusEl.textContent = `Server rejected ${turnData.turnId} "${turnData.scoreText}": ${result.error ?? result.status}`;
+      renderTurnControls();
+      return;
+    }
+    await refreshLiveTotals();
+  }
 
   renderScoreboard(game.players, game.order, game.mode);
   advanceTurn(justCompletedFrame);
+
+  if (game.mode === "live" && game.players.every(isPlayerComplete)) await finishLiveGame();
 }
 
 // replayable outcome animation + bowling terms
@@ -640,7 +689,7 @@ async function startGame() {
       .map((_, index) => index)
       .sort((a, b) => players[a].turnOrder - players[b].turnOrder);
 
-    game = { mode: "live", gameId: data.gameId, sessionId: data.sessionId, order, players, currentOrderPosition: 0 };
+    game = { mode: "live", gameId: data.gameId, sessionId: data.sessionId, order, players, currentOrderPosition: 0, serverTotals: {} };
 
     renderScoreboard(players, order, "live");
     scoreboardEl.hidden = false;

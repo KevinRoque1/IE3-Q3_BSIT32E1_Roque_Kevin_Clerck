@@ -1,0 +1,10 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "BowlingApi/**",
+    "**/*.db",
+    "**/*.db-wal",
+    "**/*.db-shm",
+    ".vscode/**",
+    ".git/**"
+  ]
+}
