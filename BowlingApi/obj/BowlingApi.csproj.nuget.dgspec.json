@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\loa\\itelec\\BowlingApi\\BowlingApi.csproj": {}
+    "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\BowlingApi.csproj": {}
   },
   "projects": {
-    "D:\\loa\\itelec\\BowlingApi\\BowlingApi.csproj": {
+    "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\BowlingApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\loa\\itelec\\BowlingApi\\BowlingApi.csproj",
+        "projectUniqueName": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\BowlingApi.csproj",
         "projectName": "BowlingApi",
-        "projectPath": "D:\\loa\\itelec\\BowlingApi\\BowlingApi.csproj",
-        "packagesPath": "C:\\Users\\ninal\\.nuget\\packages\\",
-        "outputPath": "D:\\loa\\itelec\\BowlingApi\\obj\\",
+        "projectPath": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\BowlingApi.csproj",
+        "packagesPath": "C:\\Users\\KC\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ninal\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\KC\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -52,7 +53,19 @@
           "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.*, )"
+            },
             "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.*, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[8.0.*, )"
             }
@@ -68,24 +81,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"

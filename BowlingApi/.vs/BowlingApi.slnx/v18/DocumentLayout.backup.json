@@ -1,0 +1,222 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\services\\gameservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:services\\gameservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\services\\scoringservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:services\\scoringservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\services\\gameexceptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:services\\gameexceptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\repositories\\efrepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:repositories\\efrepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\repositories\\irepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:repositories\\irepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\dto\\finishgamerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:dto\\finishgamerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\data\\bowlingdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:data\\bowlingdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\data\\gamestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:data\\gamestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|c:\\users\\kc\\documents\\github\\ie3-q3_bsit32e1_roque_kevin_clerck\\bowlingapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F9EFE835-3BFC-69AB-9417-E2C6B458740A}|BowlingApi.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameController.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Controllers\\GameController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GameController.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Controllers\\GameController.cs",
+              "RelativeToolTip": "Controllers\\GameController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAmwCkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:12:15.448Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GameService.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Services\\GameService.cs",
+              "RelativeDocumentMoniker": "Services\\GameService.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Services\\GameService.cs",
+              "RelativeToolTip": "Services\\GameService.cs",
+              "ViewState": "AgIAAK8AAAAAAAAAAAAmwMYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:11:27.383Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GameExceptions.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Services\\GameExceptions.cs",
+              "RelativeDocumentMoniker": "Services\\GameExceptions.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Services\\GameExceptions.cs",
+              "RelativeToolTip": "Services\\GameExceptions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABrAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:11:02.82Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ScoringService.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Services\\ScoringService.cs",
+              "RelativeDocumentMoniker": "Services\\ScoringService.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Services\\ScoringService.cs",
+              "RelativeToolTip": "Services\\ScoringService.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAmwHIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:10:33.869Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EfRepositories.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Repositories\\EfRepositories.cs",
+              "RelativeDocumentMoniker": "Repositories\\EfRepositories.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Repositories\\EfRepositories.cs",
+              "RelativeToolTip": "Repositories\\EfRepositories.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAmwE0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:09:52.223Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IRepositories.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Repositories\\IRepositories.cs",
+              "RelativeDocumentMoniker": "Repositories\\IRepositories.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Repositories\\IRepositories.cs",
+              "RelativeToolTip": "Repositories\\IRepositories.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA4wB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:09:31.376Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwB8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:05:04.06Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FinishGameRequest.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\DTO\\FinishGameRequest.cs",
+              "RelativeDocumentMoniker": "DTO\\FinishGameRequest.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\DTO\\FinishGameRequest.cs",
+              "RelativeToolTip": "DTO\\FinishGameRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:04:41.59Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BowlingDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Data\\BowlingDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\BowlingDbContext.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Data\\BowlingDbContext.cs",
+              "RelativeToolTip": "Data\\BowlingDbContext.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAiwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:03:59.384Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GameStatus.cs",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Data\\GameStatus.cs",
+              "RelativeDocumentMoniker": "Data\\GameStatus.cs",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\Data\\GameStatus.cs",
+              "RelativeToolTip": "Data\\GameStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:03:22.596Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\KC\\Documents\\GitHub\\IE3-Q3_BSIT32E1_Roque_Kevin_Clerck\\BowlingApi\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T14:02:20.229Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
